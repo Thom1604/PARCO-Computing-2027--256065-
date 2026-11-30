@@ -89,11 +89,10 @@ int main(int argc, char **argv){
   
       // Calculation of the average of the 4 near neighbours
       double local_max_diff = 0.0;
-      for (int i = 1; i <= local_N; i++) {
-        for (int j = 1; j <= N; j++) {
-          double val = 0.25 * (u[INDEX(i - 1, j, N)] + u[INDEX(i + 1, j, N)] +
-                               u[INDEX(i, j - 1, N)] + u[INDEX(i, j + 1, N)]);
-          u_new[INDEX(i, j, N)] = val;
+      for (int i=1;i<=local_N; i++) {
+        for (int j=1;j<=N;j++){
+          double val=0.25*(u[INDEX(i-1,j,N)]+u[INDEX(i+1,j,N)]+u[INDEX(i,j-1,N)]+u[INDEX(i,j+1,N)]);
+          u_new[INDEX(i,j,N)]=val;
   
           // I determine under the maximum error to be confronted outside the cycle with the tolerance
           double delta=fabs(u_new[INDEX(i,j,N)]-u[INDEX(i,j,N)]);
@@ -104,7 +103,7 @@ int main(int argc, char **argv){
       }
   
       // Global maximum error reduction across all processes
-      MPI_Allreduce(&local_max_diff, &max_diff, 1, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+      MPI_Allreduce(&local_max_diff,&max_diff,1,MPI_DOUBLE,MPI_MAX,MPI_COMM_WORLD);
   
       // Pointer changing 
       double *temp=u;
@@ -137,7 +136,7 @@ int main(int argc, char **argv){
   free(u);
   free(u_new);
   
-  //MPI Finalisation
+  //MPI end of usage
   MPI_Finalize();
   
   return 0;

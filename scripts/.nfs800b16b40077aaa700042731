@@ -43,9 +43,7 @@
     
   # ======================== MODULES =========================
     module purge
-    module load GCC/13.3.0
-    module load OpenMPI
-    
+    module load MPICH/4.3.0-GCC-14.2.0
   
   # ======================== COMPILATORS =========================
     CFLAGS="-O3 -march=native -Wall -Iinclude"
@@ -96,7 +94,7 @@
         run_benchmark "openmp" "strong" "$N" "$P" "./bin/jacobi_heat_omp $N $MAX_ITERS $TOL $WARMUP $REPS $P"
       #MPI execution
         run_benchmark "mpi" "strong" "$N" "$P" \
-        "mpirun --bind-to core -np $P ./bin/jacobi_heat_mpi $N $MAX_ITERS $TOL $WARMUP $REPS"
+        "mpirun -bind-to core -np $P ./bin/jacobi_heat_mpi $N $MAX_ITERS $TOL $WARMUP $REPS"
     done  
   done
   
@@ -120,5 +118,5 @@
     
     #MPI execution
       run_benchmark "mpi" "weak" "$N" "$P" \
-      "mpirun --bind-to core -np $P ./bin/jacobi_heat_mpi $N $MAX_ITERS $TOL $WARMUP $REPS"
+      "mpirun -bind-to core -np $P ./bin/jacobi_heat_mpi $N $MAX_ITERS $TOL $WARMUP $REPS"
   done
