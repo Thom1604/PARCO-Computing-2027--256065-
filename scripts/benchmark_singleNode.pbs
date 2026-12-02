@@ -37,7 +37,7 @@
       exit 1;
     fi
     
-    mkdir -p bin results
+    mkdir -p bin results/csv results/plots
     
     echo "All the necessary files are contained in the project" 
     
@@ -66,7 +66,7 @@
   TOL=1e-6
   WARMUP=15
   REPS=30
-  OUT_CSV="results/benchmark_results.csv"
+  OUT_CSV="results/csv/benchmark_single_results.csv"
   echo "version,scaling,grid_length,workers,run,status,max_diff,iters,time" > "$OUT_CSV"
   
   # Function of program running
@@ -85,7 +85,7 @@
   }
   
   #======================== STRONG SCALING =========================
-  for N in 512 1024 2048; do
+  for N in 512 1024 2048 4096; do
     #Serial execution
     run_benchmark "serial" "strong" "$N" 1 "./bin/jacobi_heat_serial $N $MAX_ITERS $TOL $WARMUP $REPS"
     

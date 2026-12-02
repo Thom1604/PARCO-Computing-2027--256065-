@@ -1,7 +1,7 @@
 #!/bin/bash
 # ======================== PBS DIRECTIVES =========================
 #PBS -N jacobi_heat_benchmark
-#PBS -l select=2:ncpus=32:mpiprocs=32:mem=32gb
+#PBS -l select=2:ncpus=16:mpiprocs=16:mem=16gb
 #PBS -l place=scatter
 #PBS -l walltime=02:00:00
 #PBS -q shortCPUQ
@@ -37,7 +37,7 @@
       exit 1;
     fi
     
-    mkdir -p bin results
+    mkdir -p bin results/csv results/plots
     
     echo "All the necessary files are contained in the project" 
     
@@ -59,7 +59,7 @@
   TOL=1e-6
   WARMUP=15
   REPS=30
-  OUT_CSV="results/benchmark_multi_results.csv"
+  OUT_CSV="results/csv/benchmark_multi_results.csv"
   echo "version,scaling,grid_length,workers,run,status,max_diff,iters,time" > "$OUT_CSV"
   
   # Function of program running
@@ -79,7 +79,7 @@
   
   #======================== STRONG SCALING =========================
   for N in 512 1024 2048 4096; do
-    for P in 1 2 4 8 32; do
+    for P in 1 2 4 8 16 32; do
       #MPI execution
         run_benchmark "mpi" "strong" "$N" "$P" \
         "mpirun -bind-to core -np $P ./bin/jacobi_heat_mpi $N $MAX_ITERS $TOL $WARMUP $REPS"
@@ -89,7 +89,7 @@
   #======================== WEAK SCALING =========================
   TOL=0
   P_LIST=(1 2 4 9 16 32)
-  N_LIST=(512 724 1024 1536 2048 4096)
+  N_LIST=(512 724 1024 1536 2048 2896)
   
   
   for i in "${!P_LIST[@]}"; do
